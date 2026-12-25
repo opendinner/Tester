@@ -5,7 +5,7 @@ from .server import run_server
 
 
 def main():
-    parser = argparse.ArgumentParser(description="AI QA Agent shell")
+    parser = argparse.ArgumentParser(description="Tester application knowledge platform shell")
     sub = parser.add_subparsers(dest="command", required=True)
     serve = sub.add_parser("serve")
     serve.add_argument("--host", default="127.0.0.1")

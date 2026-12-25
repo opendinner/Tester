@@ -1,6 +1,6 @@
-project_id: wisty
-name: Wisty AI QA Agent
-description: 业务理解型自主探索测试 Agent
+project_id: tester
+name: Tester Application Knowledge Platform
+description: 可被 Agent 调用的 Android 应用业务与 UI 知识构建平台
 target:
   platform: android
   package_name: com.crushlevel.swoon
@@ -9,18 +9,23 @@ architecture_doc: ARCHITECTURE.md
 prd_doc: PRD.md
 progress_doc: PROGRESS.md
 agent_rules: AGENTS.md
-business_plugin: wisty
 runtime:
   database: data/agent.db
   artifact_dir: artifacts
   report_dir: reports
-  mode: mcp_first
-  current_phase: mcp_adapter
+  mode: knowledge_platform
+  current_phase: device_observation_and_exploration_controller
 risk_policy:
   default_level: safe
   allow_real_payment: false
   allow_data_deletion: false
   allow_external_message: false
 knowledge:
-  source: business
-  versioning: git
+  source: project_runtime
+  versioning: append_only
+  statuses: [observed, inferred, needs_review, confirmed, rejected]
+exploration:
+  one_action_per_step: true
+  require_evidence: true
+  require_stop_condition: true
+  default_max_steps: 100

@@ -40,7 +40,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urlparse(self.path).path.strip("/").split("/")
         if path == ["health"]:
-            return self.send_json(200, {"status": "ok", "service": "ai-qa-agent"})
+            return self.send_json(200, {"status": "ok", "service": "tester-knowledge-platform", "project_id": "tester"})
         if len(path) == 3 and path[:2] == ["api", "runs"]:
             run = self.service.db.get_run(path[2])
             return self.send_json(200 if run else 404, run or {"error": "run not found"})
@@ -69,5 +69,5 @@ def run_server(host="127.0.0.1", port=8787, database_path="data/agent.db"):
     service = AgentService(database_path)
     Handler.service = service
     server = ThreadingHTTPServer((host, port), Handler)
-    print(f"AI QA Agent listening on http://{host}:{port}")
+    print(f"Tester knowledge platform listening on http://{host}:{port}")
     server.serve_forever()
