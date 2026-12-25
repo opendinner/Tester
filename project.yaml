@@ -1,0 +1,26 @@
+project_id: wisty
+name: Wisty AI QA Agent
+description: 业务理解型自主探索测试 Agent
+target:
+  platform: android
+  package_name: com.crushlevel.swoon
+  device_serial: R9TT10YNY4J
+architecture_doc: ARCHITECTURE.md
+prd_doc: PRD.md
+progress_doc: PROGRESS.md
+agent_rules: AGENTS.md
+business_plugin: wisty
+runtime:
+  database: data/agent.db
+  artifact_dir: artifacts
+  report_dir: reports
+  mode: mcp_first
+  current_phase: mcp_adapter
+risk_policy:
+  default_level: safe
+  allow_real_payment: false
+  allow_data_deletion: false
+  allow_external_message: false
+knowledge:
+  source: business
+  versioning: git
