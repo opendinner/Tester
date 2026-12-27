@@ -12,6 +12,14 @@ Android 真机 → ADB/UIAutomator → 原始证据 → 页面/元素事实与 P
 
 ## 2. 分层职责
 
+### Skill 与 Tester 的接口
+
+外部 Agent 按需加载 [tester-android](skills/tester-android/SKILL.md)。Skill 指导探索决策、证据解读和复盘，授权、设备执行、持久化校验仍由工具层负责。应用名称、控件和原始材料只随应用项目保存。
+
+在项目级地图上线前，Runtime 提供轻量的运行交接记录。每轮可向 `projects/<package_name>/runs/<run_id>/handoff.json` 写入一次候选摘要，含项目、包名、应用版本、运行 ID、待办所需条件、来源证据和方法复盘。通过 `python -m agent_service.handoff` 校验并查询指定运行。它不能发布正式规则或替代地图。恢复时核对现场，不能直接回放。已有项目级地图时以已发布地图为准。
+
+离线评估题与评分依据分开维护。评估读取指定的本地材料或脱敏样本，无设备副作用。样本评分衡量策略表现，不改变被测应用的验收结论。
+
 ### Device Adapter
 
 封装设备连接、截图、UI dump、点击、输入、滑动、返回、等待和 Logcat。禁止上层直接拼接任意 ADB 命令。

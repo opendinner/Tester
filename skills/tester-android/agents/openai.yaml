@@ -1,0 +1,3 @@
+interface:
+  display_name: "Tester 安卓探索测试"
+  short_description: "结合真机截图和界面树探索安卓应用，续接历史任务并输出带证据的测试报告"
