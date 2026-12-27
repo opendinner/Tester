@@ -1,20 +1,23 @@
 project_id: tester
 name: Tester Application Knowledge Platform
-description: 可被 Agent 调用的 Android 应用业务与 UI 知识构建平台
+description: 可被 Agent 调用的 Android 应用事实、测试预期、断言与证据平台
 target:
   platform: android
-  package_name: com.crushlevel.swoon
-  device_serial: R9TT10YNY4J
+  supplied_at_runtime: true
+  required_fields: [package_name]
+  optional_fields: [device_serial, activity, environment, account_ref]
 architecture_doc: ARCHITECTURE.md
 prd_doc: PRD.md
 progress_doc: PROGRESS.md
 agent_rules: AGENTS.md
 runtime:
   database: data/agent.db
-  artifact_dir: artifacts
+  project_root_pattern: projects/<package_name>
+  artifact_dir_pattern: projects/<package_name>/runs/<run_id>/artifacts
   report_dir: reports
   mode: knowledge_platform
   current_phase: device_observation_and_exploration_controller
+  next_step: implement_project_feature_map_and_resume
 risk_policy:
   default_level: safe
   allow_real_payment: false
@@ -28,4 +31,13 @@ exploration:
   one_action_per_step: true
   require_evidence: true
   require_stop_condition: true
+  # 目标策略。当前 CLI 独立解析 --steps，未指定时为 12。
   default_max_steps: 100
+testing:
+  mode: fact_expected_oracle
+  expectation_flow: model_expected_then_accepted_expected
+  require_expected_source_for_failure: true
+  accepted_expected_sources: [planning_document, test_case, domain_rule, manual_correction]
+  result_statuses: [passed, failed, known_issue, suspected, inconclusive]
+  deterministic_assertions_first: true
+  preserve_reproduction_evidence: true
